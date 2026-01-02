@@ -1,0 +1,144 @@
+---
+title: Integrations with Meimei
+description: Connect Meimei with third-party tools to enhance your documentation workflow.
+---
+
+## Overview
+
+Meimei integrates seamlessly with popular third-party services to streamline your documentation processes. You can set up webhooks for real-time updates, connect via API for automation, and handle exports or imports effortlessly. These integrations help you sync content across tools, automate deployments, and maintain consistency.
+
+<Callout kind="info">
+  Review your Meimei plan limits before enabling multiple integrations, as some require premium access.
+</Callout>
+
+## Supported Integrations
+
+Meimei supports key services for version control, notifications, and automation. Use the cards below to explore setup guides.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com">
+    Sync repositories with Meimei docs for automatic updates on commits.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="https://slack.com">
+    Receive notifications for doc changes and approvals.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com">
+    Build no-code automations connecting Meimei to 5000+ apps.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks
+
+Webhooks enable real-time events from Meimei, such as page updates or publish events. Follow these steps to configure one.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to your Meimei dashboard at `https://dashboard.meimei.com/settings/webhooks`.
+
+    Click "New Webhook" and enter your endpoint URL, like `https://your-webhook-url.com/meimei`.
+  </Step>
+  <Step title="Select Events" icon="list">
+    Choose events: `page.updated`, `page.published`, or `comment.added`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload and verify receipt.
+
+````javascript
+// Example test payload
+{
+  "event": "page.updated",
+  "pageId": "doc-123",
+  "timestamp": "2024-01-15T10:30:00Z"
+}
+````
+  </Step>
+</Steps>
+
+```mermaid
+sequenceDiagram
+    Meimei->>YourServer: POST /webhook (page.updated)
+    YourServer->>Slack: Notify team
+    YourServer->>Meimei: 200 OK
+```
+
+## API Connections for Automation
+
+Automate workflows using Meimei's REST API at `https://api.meimei.com/v1`. Authenticate with `{API_KEY}` from your dashboard.
+
+<CodeGroup tabs="JavaScript,Python,cURL">
+  ```javascript
+  const response = await fetch('https://api.meimei.com/v1/pages', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${YOUR_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      title: 'New Doc',
+      content: 'Hello from API!'
+    })
+  });
+  const data = await response.json();
+  console.log(data);
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': f'Bearer {YOUR_API_KEY}',
+      'Content-Type': 'application/json'
+  }
+  data = {'title': 'New Doc', 'content': 'Hello from API!'}
+  response = requests.post('https://api.meimei.com/v1/pages', json=data, headers=headers)
+  print(response.json())
+  ```
+  ```bash
+  curl -X POST https://api.meimei.com/v1/pages \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{"title":"New Doc","content":"Hello from API!"}'
+  ```
+</CodeGroup>
+
+<ParamField path="pages" param-type="string" required="true">
+  Endpoint for creating or listing documentation pages.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Bearer {YOUR_API_KEY}`.
+</ParamField>
+
+## Export and Import Options
+
+Export your Meimei docs to Markdown or PDF, or import from GitHub repos. Use tabs below for platform-specific instructions.
+
+<Tabs>
+  <Tab title="Export to GitHub" icon="github">
+    Generate a Markdown bundle and push via GitHub Actions.
+
+````yaml
+# .github/workflows/export.yml
+name: Export Docs
+on: push
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -H "Authorization: Bearer ${{ secrets.MEIMEI_API_KEY }}" https://api.meimei.com/v1/export/markdown > docs.tar.gz
+````
+  </Tab>
+  <Tab title="Import from Markdown" icon="upload">
+    Upload files to `https://dashboard.meimei.com/import`.
+
+    <Callout kind="tip">
+      Supports nested folders for structured imports.
+    </Callout>
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Automation Tips" default-open="false">
+  Combine webhooks with serverless functions for custom logic. Monitor rate limits: `<100` requests per minute.
+</Expandable>
+
+These integrations unlock powerful workflows. Start with webhooks for quick wins, then scale to full API automation.

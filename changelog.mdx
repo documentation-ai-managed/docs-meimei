@@ -1,0 +1,138 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Meimei.
+---
+
+## Recent Updates
+
+Stay informed about Meimei's evolution. You receive new features, performance enhancements, and critical fixes with each release. Review the highlights below and upgrade promptly to benefit from the latest improvements.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for custom brand colors in documentation themes, including `{brandColor: "#3B82F6"}` configuration.
+- Introduced `<Video>` and `<Iframe>` components for richer media embeds in your docs.
+
+## Improvements
+
+- Enhanced MDX parsing with better error messages for common syntax issues like unescaped `{` and `}`.
+- Optimized rendering speed for pages with multiple `<Columns>` and `<Tabs>` components.
+
+## Bug Fixes
+
+- Fixed line numbering in nested code blocks using 4 backticks.
+- Resolved heading hierarchy warnings when skipping from H2 to H4.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- New `<ParamField>` and `<ResponseField>` components for API documentation.
+- Added `tags` prop to `<Update>` for better categorization in changelogs.
+
+## Bug Fixes
+
+- Corrected attribute parsing for kebab-case props like `show-lines`.
+- Fixed self-closing issues in container components like `<Steps>`.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX components including `<Callout>`, `<Card>`, `<Steps>`, and `<Tabs>`.
+- Full support for Mermaid diagrams via code blocks (no `<Mermaid>` component).
+
+## Breaking Changes
+
+- Removed H1 headings from body content; use frontmatter `title` instead.
+- Enforced double quotes in all JSX attributes.
+
+</Update>
+
+<Callout kind="info">
+Check the [Quickstart](/quickstart) guide for upgrade instructions if you encounter issues.
+</Callout>
+
+## Upgrade Process
+
+Follow these steps to update Meimei to the latest version.
+
+<Steps>
+  <Step title="Backup Your Docs" icon="save">
+
+  Export your current documentation site to avoid data loss.
+
+  </Step>
+  <Step title="Update Package" icon="package">
+
+  <CodeGroup tabs="npm,yarn,pnpm">
+  ````bash
+  npm install meimei@latest
+  ````
+
+  ````bash
+  yarn add meimei@latest
+  ````
+
+  ````bash
+  pnpm add meimei@latest
+  ````
+  </CodeGroup>
+
+  </Step>
+  <Step title="Rebuild Site" icon="refresh-cw">
+
+  Run the build command and verify parsing.
+
+  ````bash
+  npm run build
+  ````
+
+  </Step>
+</Steps>
+
+## Upcoming Changes
+
+<Columns cols={2}>
+  <Card title="v1.3.0" icon="zap" href="#">
+
+  Real-time collaboration and AI-assisted doc generation.
+
+  </Card>
+  <Card title="v2.0.0" icon="rocket" href="#">
+
+  Full TypeScript support and advanced theming.
+
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="Migration Guide" icon="book-open">
+
+  Review breaking changes in each `<Update>` above. Test your pages for parsing errors, especially unescaped special characters like `{API_KEY}`.
+
+  </Tab>
+  <Tab title="Contribute" icon="github">
+
+  Found a bug? Submit issues or PRs to our repo.
+
+  <Image
+    src="https://github.com/meimei/docs/blob/main/CONTRIBUTING.md"
+    alt="Contributing guidelines"
+    width="600"
+    height="400"
+  />
+
+  </Tab>
+</Tabs>
+
+<Expandable title="Detailed v1.2.0 Release Notes" default-open="false">
+
+Full commit history and performance benchmarks available in the GitHub releases page. Key metrics show 20% faster load times for complex pages with nested components.
+
+</Expandable>

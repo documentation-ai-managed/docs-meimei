@@ -1,0 +1,102 @@
+---
+title: Introduction to Meimei
+description: Discover Meimei, your default documentation space for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+Meimei provides a centralized space to organize, manage, and publish your project documentation. You create custom spaces for teams, embed interactive components, and maintain versioned docs with ease. Use Meimei to streamline knowledge sharing across your organization.
+
+<Callout kind="info">
+  Meimei's primary brand color is `#3B82F6`. Apply it consistently for buttons, headers, and accents to maintain visual identity.
+</Callout>
+
+## Key Features
+
+Meimei offers powerful tools to enhance your documentation workflow.
+
+<Columns cols={3}>
+  <Card title="Custom Spaces" icon="folder" href="/spaces">
+    Create unlimited documentation spaces tailored to projects or teams. Organize pages hierarchically with drag-and-drop.
+  </Card>
+
+  <Card title="Interactive Components" icon="components" href="/components">
+    Embed MDX components like tabs, steps, and cards directly in your docs for engaging, dynamic content.
+  </Card>
+
+  <Card title="Version Control" icon="git-branch" href="/versions">
+    Track changes with Git integration. Publish versioned docs and roll back as needed.
+  </Card>
+</Columns>
+
+## Brand Guidelines
+
+Follow these guidelines to align with Meimei's visual identity.
+
+- **Primary Color:** `#3B82F6` (use for primary actions and links)
+- **Secondary Color:** `#1E40AF` (darker shade for hover states)
+- **Typography:** System fonts with bold headings for readability
+
+```css
+:root {
+  --primary: #3B82F6;
+  --secondary: #1E40AF;
+}
+```
+
+<Callout kind="tip">
+  Test color contrast using tools like WebAIM Contrast Checker to ensure accessibility.
+</Callout>
+
+## Quick Start
+
+Get up and running with Meimei in minutes.
+
+<Steps>
+  <Step title="Create Your Space" icon="plus">
+    Sign up at `https://meimei.example.com` and create a new documentation space for your project.
+  </Step>
+
+  <Step title="Add Your First Page" icon="file-text">
+    Click "New Page" and start writing in MDX. Use the editor for real-time previews.
+  </Step>
+
+  <Step title="Publish and Share" icon="globe">
+    Hit publish to generate a shareable URL. Embed in your app or share with your team.
+  </Step>
+</Steps>
+
+## Quick Navigation
+
+Explore core sections next.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Embed Meimei docs in your app
+import { MeimeiEmbed } from '@meimei/embed';
+
+<MeimeiEmbed spaceId="your-space-id" />
+```
+
+```python
+# Python SDK example
+from meimei import Client
+
+client = Client(api_key="YOUR_API_KEY")
+docs = client.spaces.list()
+```
+</CodeGroup>
+
+<Tabs>
+  <Tab title="Beginner" icon="user">
+    Start with [Quickstart](/quickstart) for setup basics.
+  </Tab>
+
+  <Tab title="Advanced" icon="code">
+    Dive into [Authentication](/authentication) for API access.
+  </Tab>
+</Tabs>
+
+<Expandable title="Need Help?" default-open="false">
+  Visit the [Changelog](/changelog) for updates or contact support at `support@meimei.example.com`.
+</Expandable>

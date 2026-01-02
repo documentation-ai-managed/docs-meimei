@@ -1,0 +1,141 @@
+---
+title: Core Features of Meimei
+description: Explore the essential capabilities of Meimei for effective documentation management and collaboration.
+---
+
+## Overview
+
+Meimei provides powerful tools to organize, manage, and collaborate on your project documentation. You create structured spaces for your docs, streamline workflows, share securely, and track changes with built-in version control. These features help teams maintain up-to-date, accessible knowledge bases.
+
+<Columns cols={2}>
+  <Card title="Organize Docs" icon="folder" href="#document-organization">
+    Structure your content with folders, tags, and search.
+  </Card>
+  <Card title="Manage Projects" icon="settings" href="#project-workflows">
+    Automate publishing and review processes.
+  </Card>
+  <Card title="Collaborate" icon="users" href="#collaboration">
+    Invite teams and share previews securely.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track edits and revert changes easily.
+  </Card>
+</Columns>
+
+## Document Organization Tools
+
+Organize your documentation into hierarchical folders and use tags for quick filtering. Meimei's search indexes all content, so you find files instantly.
+
+<Callout kind="tip">
+  Use tags like `api`, `guide`, or `changelog` to categorize docs across projects.
+</Callout>
+
+Follow these steps to set up organization:
+
+<Steps>
+  <Step title="Create Folders" icon="folder-plus">
+    Navigate to your project dashboard and select **New Folder**.
+
+    ```
+    Folders help group related docs:
+    - /api/reference
+    - /guides/quickstart
+    - /changelog
+    ```
+  </Step>
+  <Step title="Add Tags" icon="tag">
+    Edit a document and assign tags in the metadata panel.
+  </Step>
+  <Step title="Search Content" icon="search">
+    Use the global search bar to query by title, tag, or content.
+  </Step>
+</Steps>
+
+## Project Management Workflows
+
+Meimei supports custom workflows for doc lifecycles, from draft to publish. Define stages like **Review** and **Approve** to ensure quality.
+
+```mermaid
+graph TD
+    A[Draft] --> B[Review]
+    B --> C{Approved?}
+    C -- Yes --> D[Publish]
+    C -- No --> B
+    D --> E[Live]
+```
+
+Customize workflows via the settings panel.
+
+<Tabs>
+  <Tab title="Basic Workflow" icon="workflow">
+    Start with the default stages for quick setup.
+  </Tab>
+  <Tab title="Advanced Workflow" icon="settings">
+    Add custom gates like **Compliance Check**.
+
+    <Expandable title="Workflow Config Example" default-open="false">
+      Configure in your project settings:
+
+````json
+{
+  "stages": ["draft", "review", "approve", "publish"],
+  "gates": {
+    "review": ["team-lead"]
+  }
+}
+````
+
+    </Expandable>
+  </Tab>
+</Tabs>
+
+## Collaboration and Sharing Options
+
+Invite team members with role-based access: **Viewer**, **Editor**, or **Admin**. Generate shareable links for previews without accounts.
+
+| Role       | View | Edit | Publish | Manage Users |
+|------------|------|------|---------|--------------|
+| Viewer     | ✅   | ❌   | ❌      | ❌           |
+| Editor     | ✅   | ✅   | ❌      | ❌           |
+| Admin      | ✅   | ✅   | ✅      | ✅           |
+
+<Callout kind="info">
+  Share links expire after 30 days by default. Adjust in link settings.
+</Callout>
+
+## Version Control for Docs
+
+Meimei tracks every change with a Git-like history. View diffs, compare versions, and revert commits.
+
+<CodeGroup tabs="CLI,API">
+````bash
+# View history
+meimei docs history --project my-project --file guide.mdx
+
+# Revert to version
+meimei docs revert --version v1.2.3 guide.mdx
+````
+
+```javascript
+// Fetch versions via API
+const versions = await fetch('https://api.example.com/v1/docs/my-project/guide/history');
+const data = await versions.json();
+console.log(data.commits);
+```
+</CodeGroup>
+
+<ExpandableGroup>
+  <Expandable title="Advanced Version Features" default-open="true">
+    Branch docs for experiments:
+
+    ```
+    Create branch: meimei docs branch --name feature/new-ui
+    Merge: meimei docs merge --from feature/new-ui --to main
+    ```
+  </Expandable>
+  <Expandable title="Conflict Resolution">
+    Meimei highlights conflicts in the editor. Resolve inline and commit.
+  </Expandable>
+</ExpandableGroup>
+
+These features make Meimei your go-to for scalable documentation. Start by organizing a project today.
